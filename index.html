@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Coffee & Cookies Berlin | Premium Café seit 1983</title>
+  <!-- SEO Meta -->
+  <meta name="description" content="Berlin's elegant café since 1983. Frische Säfte, erstklassiger Kaffee & hausgemachte Cookies. Geniessen Sie Berliner Flair in entspannter Atmosphäre.">
+  <meta name="keywords" content="Café Berlin, Coffee, Cookies, Frühstück, frischer Saft, Spezialitätenkaffee, Berlin 1983">
+  <!-- Fonts & Icons (modern industrial) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #121212;
+      color: #eaeaea;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    /* industrial palette */
+    :root {
+      --primary: #bf8f5a;      // warm gold
+      --primary-dark: #a07447;
+      --dark-bg: #121212;
+      --card-bg: #1e1e1e;
+      --border-dim: #333;
+      --text-light: #eaeaea;
+      --text-muted: #aaa;
+      --shadow: 0 15px 30px rgba(0,0,0,0.6);
+    }
+    /* navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(18,18,18,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #2a2a2a;
+      z-index: 1000;
+      padding: 16px 0;
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-light);
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      color: var(--primary);
+      cursor: pointer;
+    }
+    /* hero with darker mood */
+    .hero {
+      height: 100vh;
+      min-height: 700px;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://github.com/previewsiteweb/resource/blob/main/imagecofee.webp?raw=true') center/cover fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+    }
+    .hero-content { max-width: 900px; padding: 20px; animation: fadeInUp 1.5s ease; }
+    .hero h1 {
+      font-size: clamp(3rem, 12vw, 6rem);
+      line-height: 1;
+      text-shadow: 0 0 20px rgba(0,0,0,0.7);
+      margin-bottom: 16px;
+    }
+    .hero .subtitle {
+      font-size: 1.3rem;
+      font-weight: 300;
+      letter-spacing: 6px;
+      margin-bottom: 24px;
+      color: #ccc;
+    }
+    .hero-details {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 32px;
+      margin: 32px 0;
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: #ddd;
+    }
+    .hero-details i { margin-right: 8px; color: var(--primary); }
+    .btn {
+      display: inline-block;
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      padding: 14px 48px;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 2px;
+      border-radius: 0;
+      transition: all 0.3s;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .btn:hover {
+      background: var(--primary);
+      color: #121212;
+      border-color: var(--primary);
+    }
+    /* sections */
+    section { padding: 100px 0; }
+    .section-title {
+      font-size: 3.5rem;
+      text-align: center;
+      margin-bottom: 16px;
+      color: var(--primary);
+    }
+    .section-subtitle {
+      text-align: center;
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      margin-bottom: 64px;
+      font-weight: 300;
+    }
+    /* about */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about-img {
+      border-radius: 0;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: opacity 0.4s;
+      border: 1px solid #333;
+    }
+    .about-img:hover { opacity: 0.9; }
+    .about-img img { width: 100%; height: auto; display: block; filter: grayscale(20%); }
+    .about-text p {
+      margin-bottom: 24px;
+      font-size: 1.1rem;
+      color: #d0d0d0;
+    }
+    /* menu cards – industrial style */
+    .menu-category { margin-bottom: 60px; }
+    .menu-category h3 {
+      font-size: 2.5rem;
+      color: var(--primary);
+      border-left: 6px solid var(--primary);
+      padding-left: 20px;
+      margin-bottom: 32px;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+    }
+    .menu-card {
+      background: var(--card-bg);
+      border: 1px solid #2a2a2a;
+      padding: 28px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+      transition: all 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .menu-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--primary);
+      box-shadow: 0 20px 30px rgba(0,0,0,0.8);
+    }
+    .menu-card .title {
+      font-size: 1.7rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+    .menu-card .desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin: 12px 0;
+      flex-grow: 1;
+    }
+    .menu-card .price {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: 16px;
+      text-align: right;
+    }
+    /* gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+    .gallery-item {
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 1;
+      border: 1px solid #333;
+      transition: border 0.2s;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(50%);
+      transition: transform 0.6s, filter 0.3s;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.1);
+      filter: grayscale(0%);
+    }
+    .gallery-item:hover { border-color: var(--primary); }
+    /* lightbox unchanged but style fits */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.95);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img { max-width: 90%; max-height: 80%; border: 2px solid var(--primary); }
+    .lightbox-close {
+      position: absolute; top: 30px; right: 40px;
+      color: white; font-size: 40px; cursor: pointer;
+    }
+    /* forms – dark */
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+    .form-group { margin-bottom: 20px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 16px 20px;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      color: #eaeaea;
+      transition: all 0.3s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #222;
+    }
+    textarea { border-radius: 0; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    .info-box {
+      background: var(--card-bg);
+      padding: 40px;
+      border: 1px solid #2a2a2a;
+      box-shadow: var(--shadow);
+    }
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .info-item i { font-size: 1.8rem; color: var(--primary); width: 40px; }
+    .map-container {
+      border: 1px solid #333;
+      overflow: hidden;
+      height: 100%;
+      min-height: 300px;
+    }
+    iframe { filter: grayscale(50%) invert(90%); } /* subtle dark map effect */
+    /* testimonials */
+    .testimonials { background: #0a0a0a; }
+    .testimonial-slider {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 30px;
+      padding: 20px 0;
+      scrollbar-width: none;
+    }
+    .testimonial-slider::-webkit-scrollbar { display: none; }
+    .testimonial-card {
+      flex: 0 0 350px;
+      background: #1a1a1a;
+      padding: 32px;
+      border: 1px solid #2a2a2a;
+      scroll-snap-align: start;
+    }
+    .testimonial-card .stars { color: var(--primary); font-size: 1.3rem; margin-bottom: 16px; }
+    .testimonial-card p { font-style: italic; margin-bottom: 24px; color: #ccc; }
+    .testimonial-card h4 { font-weight: 500; color: var(--primary); }
+    /* footer */
+    footer {
+      background: #0a0a0a;
+      color: #aaa;
+      padding: 60px 0 20px;
+      border-top: 1px solid #222;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-col h4 { color: var(--primary); margin-bottom: 24px; font-size: 1.5rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 12px; }
+    .footer-col a { color: #aaa; text-decoration: none; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--primary); }
+    .social-icons { display: flex; gap: 20px; font-size: 1.6rem; }
+    .copyright {
+      text-align: center;
+      padding-top: 40px;
+      border-top: 1px solid #222;
+      font-size: 0.9rem;
+      color: #666;
+    }
+    /* animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s;
+    }
+    .scroll-reveal.active { opacity: 1; transform: translateY(0); }
+    /* responsive */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: block; }
+      .about-grid, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 3.5rem; }
+      .section-title { font-size: 2.5rem; }
+    }
+    .nav-links.mobile-open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 80px;
+      left: 0;
+      width: 100%;
+      background: #121212;
+      padding: 30px;
+      border-bottom: 1px solid #333;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <div class="logo">Coffee & Cookies</div>
+      <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">Über uns</a>
+        <a href="#menu">Menü</a>
+        <a href="#gallery">Galerie</a>
+        <a href="#reservation">Reservierung</a>
+        <a href="#contact">Kontakt</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero (same info) -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Coffee & Cookies<br><span style="font-size:0.4em; letter-spacing:6px;">BERLIN 1983</span></h1>
+      <div class="subtitle">FRISCHE SÄFTE · KAFFEEKULTUR · COOKIES</div>
+      <div class="hero-details">
+        <span><i class="fas fa-map-marker-alt"></i> Berlin-Mitte, 10117</span>
+        <span><i class="fas fa-phone-alt"></i> +49 30 1234 5678</span>
+        <span><i class="far fa-clock"></i> Mo–So 8:00–20:00</span>
+      </div>
+      <a href="#reservation" class="btn">Tisch reservieren</a>
+    </div>
+  </section>
+
+  <!-- About (identical text) -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">Unsere Geschichte</h2>
+      <p class="section-subtitle">Seit 1983 ein Ort für Geniesser in Berlin</p>
+      <div class="about-grid scroll-reveal">
+        <div class="about-img">
+          <img src="https://github.com/previewsiteweb/resource/blob/main/imagecofee1.webp?raw=true" alt="Café Innenraum">
+        </div>
+        <div class="about-text">
+          <p>Im Herzen Berlins begrüssen wir Sie seit vier Jahrzehnten mit erstklassigem Kaffee, selbstgebackenen Cookies und erfrischenden Säften. Was als kleine Rösterei begann, ist heute ein Treffpunkt für Geniesser, Kreative und alle, die das Besondere suchen.</p>
+          <p>Unsere Philosophie: nur beste Zutaten, handwerklich zubereitet. Vom frisch gepressten Orangensaft bis zur perfekten Crema – jedes Detail zählt. Dazu servieren wir himmlische Cookies nach Familienrezept. Setzen Sie sich zu uns und spüren Sie das Berliner Flair.</p>
+          <p><strong>Frische Säfte bei 3°C – 16°C serviert. Täglich frisch.</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu (exact same items/prices) -->
+  <section id="menu" style="background: #0f0f0f;">
+    <div class="container">
+      <h2 class="section-title">Unser Angebot</h2>
+      <p class="section-subtitle">Frische Säfte · Heisse Spezialitäten · Hausgemachte Cookies</p>
+      
+      <div class="menu-category scroll-reveal">
+        <h3>Frische Säfte · 3°C – 16°C</h3>
+        <div class="menu-grid">
+          <div class="menu-card"><span class="title">Frischer Orangensaft</span><span class="desc">Saftige Orangen, kalt gepresst</span><span class="price">€4.50</span></div>
+          <div class="menu-card"><span class="title">ABC-Säfte</span><span class="desc">Orange / Karotte / Apfel</span><span class="price">€4.50</span></div>
+          <div class="menu-card"><span class="title">Sonnenaufgang</span><span class="desc">Honigmelone, Orange, Karotte</span><span class="price">€4.50</span></div>
+          <div class="menu-card"><span class="title">Tropischer Morgen</span><span class="desc">Mango, Ananas, Apfel</span><span class="price">€4.50</span></div>
+          <div class="menu-card"><span class="title">Iron Man</span><span class="desc">Rote Bete, Ingwer, Karotte, Orange, Apfel</span><span class="price">€4.50</span></div>
+          <div class="menu-card"><span class="title">Zaubertrank</span><span class="desc">Limette, Apfel, Spinat, Gurke, Sellerie</span><span class="price">€4.50</span></div>
+        </div>
+      </div>
+
+      <div class="menu-category scroll-reveal">
+        <h3>Heisse Getränke</h3>
+        <div class="menu-grid">
+          <div class="menu-card"><span class="title">Espresso</span><span class="desc">Kräftig & aromatisch</span><span class="price">€2.50</span></div>
+          <div class="menu-card"><span class="title">Macchiato</span><span class="desc">Espresso mit etwas Milch</span><span class="price">€3.00</span></div>
+          <div class="menu-card"><span class="title">Cortado</span><span class="desc">Espresso mit warmer Milch</span><span class="price">€3.00</span></div>
+          <div class="menu-card"><span class="title">Americano</span><span class="desc">Espresso & heisses Wasser</span><span class="price">€3.00</span></div>
+          <div class="menu-card"><span class="title">Cappuccino</span><span class="desc">Klassisch & cremig</span><span class="price">€3.30</span></div>
+          <div class="menu-card"><span class="title">Latte</span><span class="desc">Viel Milch, sanft</span><span class="price">€3.30</span></div>
+          <div class="menu-card"><span class="title">Karamell/Vanille Latte</span><span class="desc">Mit süssem Sirup</span><span class="price">€3.50</span></div>
+          <div class="menu-card"><span class="title">Milchkaffee</span><span class="desc">Kaffee & Milch</span><span class="price">€3.50</span></div>
+          <div class="menu-card"><span class="title">Flat White</span><span class="desc">Doppelter Espresso, feinporig</span><span class="price">€3.80</span></div>
+          <div class="menu-card"><span class="title">Heisse Schokolade</span><span class="desc">Mit Sahne</span><span class="price">€3.80</span></div>
+          <div class="menu-card"><span class="title">Chai Latte</span><span class="desc">Gewürztee mit Milch</span><span class="price">€3.90</span></div>
+          <div class="menu-card"><span class="title">Tee</span><span class="desc">Sorten nach Wahl</span><span class="price">€3.90</span></div>
+          <div class="menu-card"><span class="title">Ice Kaffee</span><span class="desc">Gekühlt & erfrischend</span><span class="price">€4.00</span></div>
+          <div class="menu-card"><span class="title">Ice Cappuccino</span><span class="desc">Kalter Genuss</span><span class="price">€4.00</span></div>
+          <div class="menu-card"><span class="title">Ice Latte</span><span class="desc">Mit Milch & Eis</span><span class="price">€4.50</span></div>
+          <div class="menu-card"><span class="title">+ Sahne</span><span class="desc">Extra Schlag</span><span class="price">€4.50</span></div>
+        </div>
+      </div>
+
+      <div class="menu-category scroll-reveal">
+        <h3>Cookies & Süsses</h3>
+        <div class="menu-grid">
+          <div class="menu-card"><span class="title">Chocolate Chip</span><span class="desc">Klassiker mit Zartbitterschokolade</span><span class="price">€2.80</span></div>
+          <div class="menu-card"><span class="title">Double Chocolate</span><span class="desc">Schokoladen-Teig mit Kakaostückchen</span><span class="price">€3.20</span></div>
+          <div class="menu-card"><span class="title">White Macadamia</span><span class="desc">Weisse Schokolade & Macadamianüsse</span><span class="price">€3.50</span></div>
+          <div class="menu-card"><span class="title">Vegan Oatmeal</span><span class="desc">Haferflocken, Rosinen, Zimt</span><span class="price">€3.20</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery (same images) -->
+  <section id="gallery">
+    <div class="container">
+      <h2 class="section-title">Galerie</h2>
+      <p class="section-subtitle">Momente aus unserem Café</p>
+      <div class="gallery-grid scroll-reveal">
+        <div class="gallery-item"><img src="https://github.com/previewsiteweb/resource/blob/main/imagecoffe2.webp?raw=true" alt="Café" onclick="openLightbox(this)"></div>
+        <div class="gallery-item"><img src=https://github.com/previewsiteweb/resource/blob/main/imagecoffe3.webp?raw=true"></div>
+        <div class="gallery-item"><img src="https://github.com/previewsiteweb/resource/blob/main/imagecoffe5.webp?raw=true"></div>
+        <div class="gallery-item"><img src="https://github.com/previewsiteweb/resource/blob/main/imagecoffe4.webp?raw=true"></div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <span class="lightbox-close" onclick="closeLightbox(event)">&times;</span>
+    <img id="lightbox-img" src="">
+  </div>
+
+  <!-- Reservation (same fields) -->
+  <section id="reservation" style="background: #0f0f0f;">
+    <div class="container">
+      <h2 class="section-title">Tisch reservieren</h2>
+      <p class="section-subtitle">Wir freuen uns auf Ihren Besuch</p>
+      <div class="form-container scroll-reveal" style="max-width:700px; margin:0 auto; background:var(--card-bg); padding:48px; border:1px solid #2a2a2a;">
+        <form id="reservation-form">
+          <div class="form-row">
+            <div class="form-group"><input type="text" placeholder="Name *" required></div>
+            <div class="form-group"><input type="tel" placeholder="Telefon *" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><input type="email" placeholder="E-Mail"></div>
+            <div class="form-group"><input type="date" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><input type="time" placeholder="Uhrzeit" required></div>
+            <div class="form-group"><select><option>2 Personen</option><option>3 Personen</option><option>4 Personen</option><option>5+ Personen</option></select></div>
+          </div>
+          <div class="form-group"><textarea rows="3" placeholder="Wünsche (Allergien, Anlass...)"></textarea></div>
+          <button type="submit" class="btn" style="width:100%;">Reservierung anfragen</button>
+          <p id="reservation-message" style="margin-top:20px; text-align:center; color:var(--primary);"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials (same text) -->
+  <section id="testimonials" class="testimonials">
+    <div class="container">
+      <h2 class="section-title">Was Gäste sagen</h2>
+      <div class="testimonial-slider scroll-reveal">
+        <div class="testimonial-card"><div class="stars">★★★★★</div><p>Bester Kaffee in Berlin! Die Cookies sind himmlisch und das Ambiente ein Traum.</p><h4>– Laura M.</h4></div>
+        <div class="testimonial-card"><div class="stars">★★★★★</div><p>Iron Man Saft ist mein Favorit. Frisch, fruchtig, belebend. Seit Jahren Stammgast.</p><h4>– Jonas K.</h4></div>
+        <div class="testimonial-card"><div class="stars">★★★★☆</div><p>Sehr freundliches Team, der Chai Latte ist perfekt gewürzt. Komme wieder.</p><h4>– Sophia W.</h4></div>
+        <div class="testimonial-card"><div class="stars">★★★★★</div><p>Ein Stück Berliner Geschichte. Hier stimmt einfach alles.</p><h4>– David T.</h4></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact (same address/phone/email) -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Kontakt & Anfahrt</h2>
+      <p class="section-subtitle">Schreiben Sie uns oder besuchen Sie uns</p>
+      <div class="contact-grid">
+        <div class="info-box scroll-reveal">
+          <div class="info-item"><i class="fas fa-map-pin"></i> <span>Berlin-Mitte, Friedrichstr. 123, 10117</span></div>
+          <div class="info-item"><i class="fas fa-phone"></i> <span>+49 30 1234 5678</span></div>
+          <div class="info-item"><i class="far fa-clock"></i> <span>Mo–So 8:00–20:00 · Küche bis 19:30</span></div>
+          <div class="info-item"><i class="fas fa-envelope"></i> <span>hallo@coffee-cookies.berlin</span></div>
+          <h4 style="margin:40px 0 20px; color:var(--primary);">Schreiben Sie uns</h4>
+          <form id="contact-form">
+            <div class="form-group"><input type="text" placeholder="Name *" required></div>
+            <div class="form-group"><input type="email" placeholder="E-Mail *" required></div>
+            <div class="form-group"><textarea rows="4" placeholder="Ihre Nachricht *" required></textarea></div>
+            <button type="submit" class="btn" style="width:100%;">Nachricht senden</button>
+            <p id="contact-message" style="margin-top:15px; color:var(--primary);"></p>
+          </form>
+        </div>
+        <div class="map-container scroll-reveal">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2429.456789!2d13.3888599!3d52.5162746!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47a851cbd0b0e9f3%3A0x5b5f8d6c1f3a3b0!2sFriedrichstra%C3%9Fe%20123%2C%2010117%20Berlin!5e0!3m2!1sde!2sde!4v1710000000000" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer (same info) -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col"><h4>Coffee & Cookies</h4><p>Berlin 1983<br>Handwerk · Leidenschaft · Genuss</p></div>
+        <div class="footer-col"><h4>Öffnungszeiten</h4><ul><li>Mo–Fr 8:00–20:00</li><li>Sa–So 9:00–21:00</li><li>Küche durchgehend warm</li></ul></div>
+        <div class="footer-col"><h4>Links</h4><ul><li><a href="#about">Über uns</a></li><li><a href="#menu">Menü</a></li><li><a href="#reservation">Reservieren</a></li><li><a href="#contact">Kontakt</a></li></ul></div>
+        <div class="footer-col"><h4>Social</h4><div class="social-icons"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-pinterest"></i></a></div></div>
+      </div>
+      <div class="copyright">© 2025 Coffee & Cookies Berlin · Alle Rechte vorbehalten · <a href="#" style="color:#bf8f5a;">Impressum</a> · <a href="#" style="color:#bf8f5a;">Datenschutz</a></div>
+    </div>
+  </footer>
+
+  <!-- JavaScript (identical functionality) -->
+  <script>
+    document.getElementById('menuToggle').addEventListener('click', function() {
+      document.getElementById('navLinks').classList.toggle('mobile-open');
+    });
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          document.getElementById('navLinks').classList.remove('mobile-open');
+        }
+      });
+    });
+    function reveal() {
+      const reveals = document.querySelectorAll('.scroll-reveal');
+      reveals.forEach(el => {
+        const windowHeight = window.innerHeight;
+        const elementTop = el.getBoundingClientRect().top;
+        if (elementTop < windowHeight - 150) el.classList.add('active');
+      });
+    }
+    window.addEventListener('scroll', reveal);
+    window.addEventListener('load', reveal);
+    function openLightbox(img) {
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox').classList.add('active');
+    }
+    function closeLightbox(e) {
+      if(e.target.classList.contains('lightbox') || e.target.classList.contains('lightbox-close'))
+        document.getElementById('lightbox').classList.remove('active');
+    }
+    document.getElementById('reservation-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('reservation-message').innerHTML = '<span>Vielen Dank! Ihre Anfrage wurde gesendet. Wir bestätigen per E-Mail.</span>';
+    });
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('contact-message').innerHTML = '<span>Nachricht erfolgreich gesendet. Wir melden uns bald.</span>';
+    });
+    window.addEventListener('scroll', function() {
+      const hero = document.querySelector('.hero');
+      if(hero) hero.style.backgroundPositionY = window.pageYOffset * 0.5 + 'px';
+    });
+  </script>
+</body>
+</html>
